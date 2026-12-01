@@ -13,3 +13,17 @@ reports/*.pdf
 data/monitor_state.json
 .DS_Store
 Thumbs.db
+
+# Private local data and generated outputs
+.env.*
+!.env.example
+config/confirmed_purchases.json
+config/research_risk.json
+reports/
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+data/*state.json*
+.pytest_cache/
