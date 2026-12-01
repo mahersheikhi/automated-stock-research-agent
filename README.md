@@ -1,7 +1,7 @@
 # Automated Stock Research Agent
 
 An automated Python research agent that searches a user-configured universe of
-stocks and ETFs, evaluates market data and news, and sends daily Telegram reports.
+stocks and ETFs, evaluates market data and news, and supports optional Telegram research reports.
 
 It combines Yahoo Finance data through yfinance, technical indicators, fundamental
 and risk signals, and Google News RSS headline sentiment. Reports include ranked
@@ -16,26 +16,36 @@ candidates and recent-pullback recovery ideas with review horizons and price lev
 - General market reports with no personal portfolio loaded by the public workflow.
 - CLI, Streamlit dashboard, and mocked notification tests.
 
-## Telegram report demo
+## Demo — offline technical analysis
 
-The agent sends a research shortlist with technical and news context, review
-horizons, and risk-review levels.
+![Offline technical analysis demo using synthetic data](assets/offline-demo.svg)
 
-Daily reports place Buy/Strong Buy, Watch/Hold, and Sell/Strong Sell signals in
-separate groups, with up to the configured limit in each group. Empty buy or sell
-groups are reported explicitly. Scores remain unvalidated screening heuristics.
-Recovery windows describe when to reassess; nearby resistance is an observation,
-not a return forecast. Resistance more than three ATR above the reference price
-is omitted, and missing volatility or broken support suppresses risk-review
-levels. These checks do not establish a profitable strategy.
+Run the reproducible standalone demo without credentials, dependencies or network access:
 
-The daily report identifies this repository and its `grouped-v2` report format.
-Scheduled delivery is disabled in this public repository.
+```bash
+python demos/demo.py
+```
 
-![Illustrative Telegram research report](assets/telegram-demo.svg)
+Example output (deterministic fictional prices):
 
-*Illustrative mockup with fictional symbols and figures. Actual candidates,
-wording, and report length depend on configuration and available data.*
+```json
+{
+  "data": "synthetic",
+  "symbol": "DEMO",
+  "price": 124.2,
+  "sma20": 119.8,
+  "sma50": 113.8,
+  "trend": "positive",
+  "illustrative_stop": 120.47,
+  "illustrative_target": 131.65,
+  "reward_risk": 2,
+  "notice": "Illustrative calculation, not a validated trading signal."
+}
+```
+
+The chart is a static illustration of the same synthetic price series. This demo demonstrates moving averages and reward/risk arithmetic, not the full production pipeline or a validated buy/sell signal. No personal portfolio is used.
+
+For live research, launch the Streamlit dashboard using the setup instructions below. Optional Telegram reports group Buy, Watch/Hold and Sell research signals; scheduled delivery is disabled in this public repository.
 
 ## Setup
 
@@ -73,7 +83,7 @@ The public market-monitor workflow is manual and runs tests only. Scheduled Tele
 The public workflow does not restore or load personal portfolio configuration.
 Keep personal holdings and the `PORTFOLIO_CONFIG_JSON` secret exclusively in
 your private repository. Remove that secret from this public repository if it
-was previously added. The public workflow scans only its configured market universe.
+was previously added. The public workflow runs tests only.
 
 ## Interpretation and limitations
 
