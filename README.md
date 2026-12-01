@@ -12,7 +12,7 @@ candidates and recent-pullback recovery ideas with review horizons and price lev
 - Stock and ETF analysis with RSI, MACD, moving averages, ATR, and support/resistance.
 - Explainable scores and headline sentiment.
 - Up to five recovery candidates from the symbols you configure.
-- Daily Telegram reports through GitHub Actions; manual runs are also available.
+- Optional local Telegram reporting; manual public CI tests.
 - General market reports with no personal portfolio loaded by the public workflow.
 - CLI, Streamlit dashboard, and mocked notification tests.
 
@@ -30,8 +30,7 @@ is omitted, and missing volatility or broken support suppresses risk-review
 levels. These checks do not establish a profitable strategy.
 
 The daily report identifies this repository and its `grouped-v2` report format.
-GitHub Actions runs the default branch of this repository; updating a different
-repository or a local checkout does not update this scheduled sender.
+Scheduled delivery is disabled in this public repository.
 
 ![Illustrative Telegram research report](assets/telegram-demo.svg)
 
@@ -48,7 +47,7 @@ python -m venv .venv
 Copy-Item .env.example .env
 ```
 
-Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in your local `.env`.
+For optional local Telegram delivery, set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in your local `.env`.
 Never commit credentials or personal investment information.
 
 No watchlist is supplied. Add your chosen symbols to `data/market_universe.csv`
@@ -63,16 +62,11 @@ python -m streamlit run dashboard/streamlit_app.py
 python -m pytest -q
 ```
 
-## Automatic Telegram delivery
+## Public demo and automation
 
-In repository Settings → Secrets and variables → Actions, configure
-`TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Enable the included Weekday Market
-Monitor workflow on the default branch. Use Actions → Weekday Market Monitor →
-Run workflow to test it.
+Run `python demos/demo.py` for a deterministic, offline illustration of trend and risk calculations using fictional prices. See [demo instructions](demos/README.md).
 
-The weekday workflow starts early and waits until 09:00 Europe/Berlin before
-starting its scan. Installation, scanning, and GitHub queue delays affect delivery
-time; exact 09:00 delivery is not guaranteed. A late-starting job sends when ready.
+The public market-monitor workflow is manual and runs tests only. Scheduled Telegram delivery is disabled by default. Local Telegram integration is optional; keep credentials and personal operations private.
 
 ## Personal portfolio privacy
 
